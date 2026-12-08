@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Finger enclosure for a pulse oximeter | Luke Sutton</title>
+  <meta name="description" content="An adjustable, 3D-printable finger enclosure for a blood-oxygen monitoring board.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;650;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Luke Sutton</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../work/woodturning.html">Woodturning &amp; artwork</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-head">
+      <div class="wrap">
+        <p class="crumb"><a href="../index.html#work">Work</a> / SpO₂ finger enclosure</p>
+        <h1>Finger enclosure for a pulse oximeter</h1>
+        <p class="outcome">A three-part, 3D-printable clamp that holds a finger still over a pulse oximeter’s sensor, with an elastic-loaded lid that adapts to any finger size. It wasn’t part of the brief: I designed it on my own initiative alongside the group project, then printed it.</p>
+        <p class="meta"><span>January 2026</span><span>Beyond the brief, alongside Project Week 2</span><span>Fusion 360 · PrusaSlicer</span></p>
+      </div>
+    </section>
+    <section class="case-body">
+      <div class="wrap">
+        <div>
+          <div class="figs">
+<figure>
+  <a href="../images/spo2/cad-assembly.jpg"><img src="../images/spo2/cad-assembly.jpg" alt="CAD render of the finger enclosure: a dark grey base with a curved finger rest and a small window over the sensor, two bearing blocks either side, and a curved lid hinged above, mounted on a green sensor board with header pins below" width="1761" height="1082" loading="lazy"></a>
+  <figcaption>The assembly in Fusion 360, with the lid raised. The finger rests over the window in the base, where the sensor sits.</figcaption>
+</figure>
+          </div>
+        </div>
+        <div class="block">
+          <h2>The problem</h2>
+          <div class="prose">
+            <p>Our group of five built an Arduino-based pulse oximeter that measures heart rate and blood oxygen with an optical (PPG) sensor. Readings are only reliable when the finger rests lightly on the sensor and doesn’t move, so the device needed something that would put a finger in the right place and keep it there. The brief didn’t ask for an enclosure, so I designed one myself.</p>
+          </div>
+        </div>
+        <div class="block">
+          <h2>The design</h2>
+          <div class="prose">
+            <p>I designed an enclosure in three printed parts that fits over the sensor board. The base locates the finger over a small window above the sensor. A curved lid pivots on a 3&nbsp;mm steel shaft running through two bearing blocks, so it closes down over the finger, and two M3 countersunk screws fix the parts to the board.</p>
+            <p>To fit different finger sizes, an elastic band wraps around slots in the top of the lid and the bottom of the base. The user lifts the lid with their other hand, slides a finger in, and lets go; the elastic pulls the lid down onto the finger, however thick it is, and holds it still over the sensor.</p>
+          </div>
+        </div>
+        <div>
+          <div class="figs figs-2">
+<figure>
+  <a href="../images/spo2/exploded.png"><img src="../images/spo2/exploded.png" alt="Exploded view of the enclosure: curved lid at the top left, two countersunk screws above, the middle part with its bearing blocks, the steel shaft to the right, the sensor board, and the base below" width="1676" height="840" loading="lazy"></a>
+  <figcaption>Exploded view: lid, middle section, base, steel hinge shaft and the sensor board they fit around.</figcaption>
+</figure>
+<figure>
+  <a href="../images/spo2/assembly-drawing.png"><img src="../images/spo2/assembly-drawing.png" alt="Engineering assembly drawing of the finger mount with dimensioned views, an exploded isometric with numbered balloons, and a parts list naming the top, middle and bottom in PLA, a steel shaft, the MAX30100 board and two M3 countersunk screws" width="2400" height="1696" loading="lazy"></a>
+  <figcaption>Assembly drawing with parts list: three PLA parts, a steel shaft, the sensor board and two M3 screws.</figcaption>
+</figure>
+          </div>
+        </div>
+        <div>
+          <div class="figs">
+<figure>
+  <video src="../images/spo2/assembly.mp4" poster="../images/spo2/assembly-poster.jpg" width="1280" height="686" controls muted loop playsinline preload="metadata" style="width:100%;height:auto;background:var(--surface)" aria-label="Animation of the finger enclosure assembling: the shaft, screws, lid, middle section, sensor board and base come together, then the view orbits the finished assembly"></video>
+  <figcaption>Assembly animation from Fusion 360: the parts come together around the sensor board, then the view turns around the finished enclosure.</figcaption>
+</figure>
+          </div>
+        </div>
+        <div class="block">
+          <h2>Designing for printing</h2>
+          <div class="prose">
+            <p>I then set the middle section up for printing. The only surfaces that had to be precise were the hinge holes, which needed to fit the 3&nbsp;mm shaft exactly. So I oriented the part with those holes perpendicular to the print bed and printed them without support, keeping their surfaces clean.</p>
+            <p>Everything else was allowed to be rougher. The screw holes are supported, because the machine screws cut their own thread and clear any imperfections. The faces that print against support and meet another part got 1.5&nbsp;mm of clearance on each side, and the window for the sensor was made oversized, so leftover support material wouldn’t stop the parts fitting together.</p>
+            <p>If I designed it again, I’d reduce the overhangs and put the mounting holes parallel to the hinge holes. That would need less support material, so less waste and a faster print.</p>
+          </div>
+        </div>
+        <div>
+          <div class="figs">
+<figure class="portrait">
+  <a href="../images/spo2/slicer.jpg"><img src="../images/spo2/slicer.jpg" alt="PrusaSlicer preview of the middle part standing upright on the print bed, with support material shown in green and the part in orange, and a legend estimating a print time of 1 hour 20 minutes" width="1900" height="1526" loading="lazy"></a>
+  <figcaption>The middle part in PrusaSlicer, oriented so the hinge holes print without support. Estimated print time 1&nbsp;h&nbsp;20&nbsp;min.</figcaption>
+</figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="next" aria-label="More projects">
+      <div class="wrap"><a href="workshop.html">← Workshop, tools and experiments</a><a href="beatrix-robot-gui.html">Beatrix interface →</a></div>
+    </nav>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div>
+        <p class="label">Contact</p>
+        <h2 style="margin-top:.6rem">Get in touch</h2>
+      </div>
+      <div style="display:grid;gap:1rem">
+        <ul class="contact-list">
+          <li><span class="k label">Email</span> <a class="v" href="mailto:ls2878@bath.ac.uk">ls2878@bath.ac.uk</a></li>
+          <li><span class="k label">LinkedIn</span> <a class="v" href="https://www.linkedin.com/in/lukesutton7">linkedin.com/in/lukesutton7</a></li>
+          <li><span class="k label">CV</span> <a class="v" href="../cv/luke-sutton-cv.pdf">Download CV (PDF)</a></li>
+        </ul>
+        <p class="footer-note">MEng Integrated Mechanical and Electrical Engineering, University of Bath. Available for a placement from summer 2027.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

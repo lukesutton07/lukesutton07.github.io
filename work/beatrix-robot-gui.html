@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Beatrix robot-control interface | Luke Sutton</title>
+  <meta name="description" content="A MATLAB App Designer interface controlling a robot’s stepper motors over serial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;650;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Luke Sutton</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../work/woodturning.html">Woodturning &amp; artwork</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-head">
+      <div class="wrap">
+        <p class="crumb"><a href="../index.html#work">Work</a> / Beatrix interface</p>
+        <h1>Beatrix robot-control interface</h1>
+        <p class="outcome">A MATLAB App Designer interface that connects to a robot over serial, moves its head with stepper motors and runs a live camera feed with face detection.</p>
+        <p class="meta"><span>March 2026</span><span>Group project · beyond the brief</span><span>MATLAB App Designer</span><span>Arduino Uno · CNC shield · A4988</span></p>
+      </div>
+    </section>
+    <section class="case-body">
+      <div class="wrap">
+        <div>
+          <div class="figs">
+<figure>
+  <a href="../images/beatrix/gui-running.png"><img src="../images/beatrix/gui-running.png" alt="The running Beatrix control app: arrow pad with a home button on the left, connect, disconnect, engage, disengage and calibrate buttons below it, a live feed panel showing a placeholder photo of a hen, an empty capture panel, capture, detect face and delete buttons, and a console box" width="939" height="479"></a>
+  <figcaption>The running interface. The hen is the placeholder image shown while the live feed is switched off.</figcaption>
+</figure>
+<figure>
+  <video src="../images/beatrix/movement.mp4" poster="../images/beatrix/movement-poster.jpg" width="1280" height="720" controls muted loop playsinline preload="metadata" style="width:100%;height:auto;background:var(--surface)" aria-label="Demo: pressing the arrow buttons in the interface moves Beatrix’s head"></video>
+  <figcaption>Testing in the lab: pressing the arrow buttons moves Beatrix’s head.</figcaption>
+</figure>
+          </div>
+        </div>
+        <div class="block">
+          <h2>The task</h2>
+          <div class="prose">
+            <p>Beatrix is a robot driven by an Arduino Uno with a CNC shield and A4988 stepper drivers. As part of a group project, I wrote the MATLAB App Designer interface that operates it. I also did the head movement and the face detection in the interface’s camera mode. The rest of the group worked on facial recognition and word detection. The app sends short text commands over a serial connection, such as <code>@ENMOTORS ON</code>, <code>@CALNOW</code>, <code>@MOVHOME</code> and <code>@MOVRALL</code> with a step count for each motor, and prints the robot’s replies back to the operator.</p>
+          </div>
+        </div>
+        <div class="block">
+          <h2>What I wrote</h2>
+          <div class="prose">
+            <p>I wrote the code for:</p>
+            <ul>
+              <li><b>Connecting and disconnecting.</b> Opening the serial port and confirming the connection. Disconnecting switches the motors off first, so the robot isn’t left powered when the app lets go of it.</li>
+              <li><b>Motor control.</b> Engaging, disengaging and calibrating the motors, and the arrow pad that moves Beatrix’s head up, down, left, right and back home.</li>
+              <li><b>The console.</b> A helper that writes every action and every reply from the robot into the console box, whatever format the message arrives in, so the operator can see what was sent and what came back.</li>
+              <li><b>The live camera feed.</b> A switch that starts the webcam and refreshes the picture every 0.1&nbsp;s on a timer, and shows a placeholder image when the feed is off.</li>
+              <li><b>Capture and face detection.</b> Buttons that freeze the latest frame into the second panel, draw a box around each face found in it, and clear it again.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="block">
+          <h2>Making it predictable</h2>
+          <div class="prose">
+            <p>The interesting part was getting from a button press to a movement the operator could predict. A move command only makes sense once the robot is connected, its motors are engaged and it has been calibrated. Every movement button checks those three conditions in order. If one isn’t met, nothing is sent, and the console says exactly what to do next: “BEATRIX is not Connected. Please Connect”, “Motors are Disengaged. Please Engage”, or “Motors are not Calibrated. Please Calibrate”. Capture and face detection follow the same pattern, so the operator is never left guessing why nothing happened.</p>
+          </div>
+        </div>
+        <div>
+          <div class="figs">
+<figure>
+  <a href="../images/beatrix/gui-design-view.png"><img src="../images/beatrix/gui-design-view.png" alt="MATLAB App Designer in design view, showing the Beatrix interface layout on the canvas and the component browser listing its buttons, images, axes and console" width="1675" height="988" loading="lazy"></a>
+  <figcaption>The layout in App Designer, with the component browser on the right.</figcaption>
+</figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <nav class="next" aria-label="More projects">
+      <div class="wrap"><a href="spo2-finger-enclosure.html">← SpO₂ finger enclosure</a><a href="../about.html">About →</a></div>
+    </nav>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div>
+        <p class="label">Contact</p>
+        <h2 style="margin-top:.6rem">Get in touch</h2>
+      </div>
+      <div style="display:grid;gap:1rem">
+        <ul class="contact-list">
+          <li><span class="k label">Email</span> <a class="v" href="mailto:ls2878@bath.ac.uk">ls2878@bath.ac.uk</a></li>
+          <li><span class="k label">LinkedIn</span> <a class="v" href="https://www.linkedin.com/in/lukesutton7">linkedin.com/in/lukesutton7</a></li>
+          <li><span class="k label">CV</span> <a class="v" href="../cv/luke-sutton-cv.pdf">Download CV (PDF)</a></li>
+        </ul>
+        <p class="footer-note">MEng Integrated Mechanical and Electrical Engineering, University of Bath. Available for a placement from summer 2027.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

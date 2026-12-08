@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Is regenerative braking worthwhile on an RC car? | Luke Sutton</title>
+  <meta name="description" content="Case study: measuring whether regenerative braking is worthwhile on an RC car.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;650;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Luke Sutton</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../work/woodturning.html">Woodturning &amp; artwork</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-head">
+      <div class="wrap">
+        <p class="crumb"><a href="../index.html#work">Work</a> / Regenerative braking</p>
+        <h1>Is regenerative braking worthwhile on an RC car?</h1>
+        <p class="outcome">We built a rig to measure how much energy a small motor recovers when it brakes. Even driven far harder than an RC car would be, it averaged just 1.81&nbsp;mW, so regenerative braking isn’t worthwhile at this scale.</p>
+        <p class="meta"><span>January–May 2026</span><span>Team of three · self-initiated</span><span>My focus: simulation, measurement and data analysis</span></p>
+      </div>
+    </section>
+    <section class="case-body">
+      <div class="wrap">
+        <div class="block">
+          <h2>The question</h2>
+          <div class="prose">
+            <p>In full-size electric cars, regenerative braking turns the motor into a generator when slowing down and extends range by roughly 10–20%. RC cars only run for 15–30 minutes per charge. Could the same idea meaningfully extend their battery life, and cut how often they need charging?</p>
+            <p>While I focused on simulation, testing and measurement, the rest of the group designed a full F1-style car for the drivetrain in CAD.</p>
+          </div>
+        </div>
+        <div class="block">
+          <h2>How the rig works</h2>
+          <div class="prose">
+            <p>An Arduino Nano ESP32 reads a Bluetooth Xbox controller. Pulling a trigger drives the motor with PWM. Releasing both triggers switches four MOSFETs over to a regeneration circuit, where the spinning motor pushes current through a 1&nbsp;Ω sense resistor and the Arduino logs the voltage across it about once a second. A teammate built most of the MOSFET circuit and wrote the Xbox controller code.</p>
+            <p>To make the motor generate, a second motor drove it through two LEGO wheels pressed together. We ran the driving motor at six voltages from 1.75&nbsp;V to 3.00&nbsp;V, for 30 seconds each, which is far more sustained braking than a real RC car would ever see.</p>
+          </div>
+        </div>
+        <div>
+          <div class="figs">
+<figure>
+  <a href="../images/rc-braking/circuit.jpg"><img src="../images/rc-braking/circuit.jpg" alt="The test circuit on a lab bench: an Arduino Nano ESP32 and four MOSFETs on a breadboard, wired to a red motor driver board, with power leads and crocodile clips" width="2000" height="1396" loading="lazy"></a>
+  <figcaption>The circuit: the Arduino Nano ESP32 and four MOSFETs on the breadboard, with a motor driver board below.</figcaption>
+</figure>
+          </div>
+        </div>
+        <div class="block">
+          <h2>Characterising the motor</h2>
+          <div class="prose">
+            <p>To simulate the system in OrCAD PSpice, I needed the motor’s electrical properties, and the datasheet didn’t give them all. I measured the internal resistance with the motor stalled, so there was no back EMF: 3.00&nbsp;V and 2.64&nbsp;A gave 0.880&nbsp;Ω. I estimated the back-EMF constant from the datasheet’s no-load speed of 14,200&nbsp;rpm at 3&nbsp;V.</p>
+            <p>For inductance, I fed the locked motor a square wave and used the oscilloscope’s single-shot trigger to freeze the response, then timed the rise to 63.2% of its final value. That gave 8.6&nbsp;µs and an inductance of 446&nbsp;µH. An LCR meter read 108.4&nbsp;µH, so my method had overestimated by about four times.</p>
+            <p>Working out why taught me the most. The waveform generator’s own 50&nbsp;Ω output resistance dominated the circuit, so the motor made up under 2% of the total. That squeezed the true time constant down to about 2&nbsp;µs, short enough for the square wave’s finite rise time to distort it. Next time I’d use a low-resistance source, so the motor dominates what’s being measured.</p>
+            <dl class="specs">
+              <dt>Motor</dt><dd>Velleman 3 V miniature DC motor, 14,200 rpm no-load</dd>
+              <dt>Internal resistance</dt><dd>0.880 Ω (stalled: 3.00 V, 2.64 A)</dd>
+              <dt>Back-EMF constant</dt><dd>2.017 × 10⁻³ V s rad⁻¹</dd>
+              <dt>Inductance</dt><dd>108.4 µH (LCR meter); 446 µH from time constant</dd>
+              <dt>Sense resistor</dt><dd>1 Ω, ±5%</dd>
+            </dl>
+          </div>
+        </div>
+        <div>
+          <div class="figs">
+<figure class="portrait">
+  <a href="../images/rc-braking/scope-time-constant.png"><img src="../images/rc-braking/scope-time-constant.png" alt="Oscilloscope screen showing the voltage across the sense resistor after a step input, with cursors marking a time difference of 8.57 microseconds" width="800" height="503" loading="lazy"></a>
+  <figcaption>The transient on the oscilloscope. The cursors mark the 8.6&nbsp;µs rise to 63.2% of the new steady state.</figcaption>
+</figure>
+          </div>
+        </div>
+        <div class="block">
+          <h2>Simulation to bench</h2>
+          <div class="prose">
+            <p>I built the motor model in PSpice from those measurements, and ran parameter sweeps that suggested a 0.88&nbsp;Ω sense resistor. The nearest the lab had was 1&nbsp;Ω, so we used that. The sweep also called for a 3.52&nbsp;mF capacitor to smooth the motor’s ripple, which is far too large for a circuit this small, so we fitted a 10&nbsp;nF decoupling capacitor instead to protect the components from voltage spikes.</p>
+          </div>
+        </div>
+        <div class="block">
+          <h2>Result</h2>
+          <div class="prose">
+            <p>The highest output came at the 3.00&nbsp;V drive: an average of 1.81&nbsp;mW dissipated in the sense resistor, or about 0.018&nbsp;J every ten seconds. That is energy measured in the test circuit, not charge returned to a battery. Power rose roughly with the square of the driving voltage, as the simulation predicted.</p>
+            <p>The error bars were very large, up to 434%, mainly because the wheels were fixed to the smooth motor shafts with white tack and slipped. So the data can’t support firm conclusions, but the indication is clear: even under extreme, prolonged braking, the energy recovered is negligible, because the losses in a system this small are large relative to what it can generate. If I repeated it, I’d fix the wheels properly and run each voltage three times.</p>
+          </div>
+        </div>
+        <div>
+          <div class="figs figs-2">
+<figure>
+  <a href="../images/rc-braking/power-plot.png"><img src="../images/rc-braking/power-plot.png" alt="Scatter plot of average power across the sense resistor against the external drive voltage, from 1.75 to 3.00 volts, with quadratic best-fit, upper and lower bound curves and large error bars" width="1198" height="1150" loading="lazy"></a>
+  <figcaption>Average power in the sense resistor against drive voltage, with best-fit and bound curves.</figcaption>
+</figure>
+<figure>
+  <a href="../images/rc-braking/voltage-plot.png"><img src="../images/rc-braking/voltage-plot.png" alt="Scatter plot of average voltage across the sense resistor against the external drive voltage, with linear best-fit, upper and lower bound lines and large error bars" width="1168" height="1142" loading="lazy"></a>
+  <figcaption>Average voltage across the sense resistor. The wide error bars come from the wheels slipping.</figcaption>
+</figure>
+          </div>
+        </div>
+        <div class="block">
+          <h2>Planning</h2>
+          <div class="prose">
+            <p>I broke the project into seven objectives and made a Gantt chart showing the critical path, which tasks we could run in parallel, and when each teammate was available.</p>
+          </div>
+        </div>
+        <div>
+          <div class="figs">
+<figure>
+  <a href="../images/rc-braking/gantt.png"><img src="../images/rc-braking/gantt.png" alt="Gantt chart for the project, with task rows grouped by colour and bars stepping down from left to right across the weeks" width="2400" height="1200" loading="lazy"></a>
+  <figcaption>The project Gantt chart.</figcaption>
+</figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="next" aria-label="More projects">
+      <div class="wrap"><a href="woodturning.html">← Woodturning &amp; artwork</a><a href="furniture.html">Furniture and joinery →</a></div>
+    </nav>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div>
+        <p class="label">Contact</p>
+        <h2 style="margin-top:.6rem">Get in touch</h2>
+      </div>
+      <div style="display:grid;gap:1rem">
+        <ul class="contact-list">
+          <li><span class="k label">Email</span> <a class="v" href="mailto:ls2878@bath.ac.uk">ls2878@bath.ac.uk</a></li>
+          <li><span class="k label">LinkedIn</span> <a class="v" href="https://www.linkedin.com/in/lukesutton7">linkedin.com/in/lukesutton7</a></li>
+          <li><span class="k label">CV</span> <a class="v" href="../cv/luke-sutton-cv.pdf">Download CV (PDF)</a></li>
+        </ul>
+        <p class="footer-note">MEng Integrated Mechanical and Electrical Engineering, University of Bath. Available for a placement from summer 2027.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

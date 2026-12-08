@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arduino Nano ESP32 enclosure | Luke Sutton</title>
+  <meta name="description" content="Case study: a 3D-printable Arduino Nano ESP32 enclosure that won a university CAD design competition.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;650;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Luke Sutton</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../work/woodturning.html">Woodturning &amp; artwork</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-head">
+      <div class="wrap">
+        <p class="crumb"><a href="../index.html#work">Work</a> / Arduino Nano ESP32 enclosure</p>
+        <h1>Arduino Nano ESP32 enclosure</h1>
+        <p class="outcome">I won a university CAD design competition with a 3D-printable enclosure for the Arduino Nano ESP32.</p>
+        <p class="meta"><span>October 2025</span><span>University CAD competition — winner</span><span>Designed for 3D printing</span></p>
+      </div>
+    </section>
+    <section class="case-body">
+      <div class="wrap">
+        <div>
+          <div class="figs">
+<figure>
+  <a href="../images/enclosure/enclosure-hero.png"><img src="../images/enclosure/enclosure-hero.png" alt="Render of a rectangular charcoal 3D-printed enclosure with a light grey lid, rows of vent slots and holes along its side, and a single steel carriage bolt through a tab at the middle of the long side" width="2400" height="1800"></a>
+  <figcaption>Final design, rendered in Fusion 360. A single M3 carriage bolt runs across the middle to hold the lid on, in place of four corner screws.</figcaption>
+</figure>
+          </div>
+        </div>
+        <div class="block">
+          <h2>The brief</h2>
+          <div class="prose">
+            <p>The competition asked for an enclosure for an Arduino Nano ESP32 that could be 3D printed. It had to protect the board, allow for ventilation, be mindful of space and look aesthetic.</p>
+          </div>
+        </div>
+        <div class="block">
+          <h2>What I did</h2>
+          <div class="prose">
+            <p>I designed the enclosure in CAD and treated those four requirements as a balance. Any opening that helps airflow or gives access to the board also leaves it less protected, so each opening needed a reason to be there.</p>
+<h3>One fixing instead of four</h3>
+            <p>The basic lab task specified a box held together with four small screws tapped directly into the plastic. The competition was about going beyond that bare-minimum box, so this was the first thing I changed. From my woodworking and from assembling device hardware, I knew that threads cut into plastic have low shear strength, so small screws like these tend to strip after being done up and undone a few times. They are also easy to lose.</p>
+            <p>I wanted a single fixing that could be undone by hand. I used an M3 carriage bolt, a style of fastener I had used a lot in heavy carpentry, and added a square hole in one side tab to take the square section of its shank, so the bolt cannot spin. A plain nut goes on the other side, and I decided that hand-tight would be enough. To support the bolt from above, I extended the walls so that a tab on each side bears on the lid, which also stops the walls caving in when the nut is tightened.</p>
+            <h3>Still usable on a breadboard</h3>
+            <p>The board sits on rails, and the floor is open beneath its header pins so they stick out through the bottom of the enclosure. The board can stay protected and still plug straight into a breadboard.</p>
+            <h3>Holding the board still</h3>
+            <p>Plugging and unplugging the USB-C cable pushes the board along the enclosure. To stop it moving, I added a 2 mm hole at the back for a grub screw, which can be tightened against the board so it fits snugly. I thickened the plastic around the hole beyond the walls on both sides to reduce the chance of the thread stripping. I chose a grub screw because hex keys are more common than very small screwdrivers.</p>
+          </div>
+        </div>
+        <div>
+          <div class="figs figs-2">
+<figure>
+  <a href="../images/enclosure/feature-1.png"><img src="../images/enclosure/feature-1.png" alt="Exploded view of the enclosure: the box at the bottom with LS2878 lettering on its floor, the Arduino Nano ESP32 above it, the light grey lid above that, an M3 carriage bolt to one side, and a washer and nut lined up with the hole in the side tab" width="2400" height="1800" loading="lazy"></a>
+  <figcaption>Exploded view. One M3 carriage bolt passes through both side tabs and the lid. Its square neck locks in the printed hole so the bolt cannot spin, and the nut is done up by hand. The grub screw on the right holds the board still when the USB-C cable is plugged in or out.</figcaption>
+</figure>
+<figure>
+  <a href="../images/enclosure/feature-2.png"><img src="../images/enclosure/feature-2.png" alt="Render of the enclosure without its lid, showing the Arduino board inside, the USB-C port lined up with a cut-out in the end wall, an M3 carriage bolt and nut running across the middle, and a row of header pins sticking out below the base" width="1920" height="1440" loading="lazy"></a>
+  <figcaption>Lid off. The header pins pass through the floor, so the enclosed board still plugs straight into a breadboard.</figcaption>
+</figure>
+          </div>
+        </div>
+        <div class="block">
+          <h2>Trade-off</h2>
+          <div class="prose">
+<p>A single hand-tight bolt clamps the lid with less force than four screws would. I accepted that in exchange for an enclosure that opens without tools and has no threads in the plastic to wear out. The tabs bearing on the lid take the load, so the bolt does not need to be tight to hold everything in place.</p>
+          </div>
+        </div>
+        <div class="block">
+          <h2>Result</h2>
+          <div class="prose">
+            <p>The design won the university CAD design competition in October 2025.</p>
+<p>I also printed the enclosure. The print warped slightly, enough that the board no longer fits, so I have not yet tested it with the board, bolt, nut and grub screw fitted.</p>
+<p>I had designed in 0.1 mm of clearance around the board, and the print showed me that 3D-printed parts need much larger tolerances than that. In a second version I would add roughly 1 mm around all edges so the board fits comfortably.</p>
+<figure>
+  <a href="../images/enclosure/print.jpg"><img src="../images/enclosure/print.jpg" alt="The printed enclosure in black plastic, held between finger and thumb, with the lid on and the vent slots, centre tab and USB-C opening visible" width="900" height="510" loading="lazy"></a>
+  <figcaption>The printed enclosure, lid on.</figcaption>
+</figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="next" aria-label="More projects">
+      <div class="wrap"><a href="../index.html#work">← All work</a><a href="woodturning.html">Woodturning &amp; artwork →</a></div>
+    </nav>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div>
+        <p class="label">Contact</p>
+        <h2 style="margin-top:.6rem">Get in touch</h2>
+      </div>
+      <div style="display:grid;gap:1rem">
+        <ul class="contact-list">
+          <li><span class="k label">Email</span> <a class="v" href="mailto:ls2878@bath.ac.uk">ls2878@bath.ac.uk</a></li>
+          <li><span class="k label">LinkedIn</span> <a class="v" href="https://www.linkedin.com/in/lukesutton7">linkedin.com/in/lukesutton7</a></li>
+          <li><span class="k label">CV</span> <a class="v" href="../cv/luke-sutton-cv.pdf">Download CV (PDF)</a></li>
+        </ul>
+        <p class="footer-note">MEng Integrated Mechanical and Electrical Engineering, University of Bath. Available for a placement from summer 2027.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
